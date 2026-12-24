@@ -70,3 +70,8 @@ The control surface is intended for a private, local appliance network. Until au
 - Firmware flashing.
 
 Firmware management is a future, isolated subsystem. It must not be able to interrupt clock operation.
+
+
+## Mandatory Raspberry Pi 3 constraint
+
+Raspberry Pi 3 is the required target platform. The initial baseline is Pi 3 Model B/B+ on Raspberry Pi OS Lite 64-bit (ARM64), with a headless, low-memory runtime. No dependency may silently raise the hardware baseline to Pi 4/5. See [PLATFORM_RASPBERRY_PI_3.md](PLATFORM_RASPBERRY_PI_3.md) for the compatibility policy and release gate. In particular, do not copy the upstream CPU-affinity assumptions without adapting them; scheduled ALSA output must be measured on the actual Pi 3.

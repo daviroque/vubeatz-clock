@@ -49,3 +49,16 @@ Record Pi model, OS image/date, kernel, Python version, USB hub and power supply
 ## Current result
 
 No tests in this plan are marked complete by this document. Physical Raspberry Pi and MIDI hardware validation remains pending.
+
+
+## Raspberry Pi 3 release gate
+
+- [ ] Clean installation on a physical Raspberry Pi 3 Model B.
+- [ ] Repeat on Pi 3 Model B+ when available.
+- [ ] Confirm the selected OS is 64-bit ARM (aarch64, arm64).
+- [ ] Confirm all dependencies install from ARM64 packages or reproducible ARM64 builds.
+- [ ] Record idle and sustained CPU/RAM use.
+- [ ] Run 30, 60, 120 and 300 BPM timing measurements on the Pi 3.
+- [ ] Run both FM-1 devices simultaneously, first directly where power permits and then through the intended powered hub.
+- [ ] Verify the clock service continues without a browser connected and without internet access.
+- [ ] Reboot repeatedly and confirm clock remains stopped until Start is pressed.

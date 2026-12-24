@@ -33,7 +33,7 @@ See:
 
 ## Target hardware
 
-Initial target: Raspberry Pi 3, Raspberry Pi OS 64-bit, USB MIDI devices. A powered USB hub is recommended when connecting multiple bus-powered devices.
+**Raspberry Pi 3 is a mandatory target.** The initial baseline is Raspberry Pi 3 Model B / B+ with Raspberry Pi OS Lite 64-bit (ARM64). A powered USB hub is recommended when connecting multiple bus-powered devices. See [the Pi 3 platform requirement](docs/PLATFORM_RASPBERRY_PI_3.md) for constraints and acceptance criteria.
 
 ## Development status and honesty
 
