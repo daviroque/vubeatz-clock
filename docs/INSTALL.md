@@ -1,30 +1,27 @@
-# Installation on Raspberry Pi
+# Installation status
 
-These instructions target Raspberry Pi OS.
+**The old 0.1 installer is not the installation path for the appliance migration.**
 
-## 1. Clone
-~~~sh
-sudo apt update
-sudo apt install -y git
-git clone https://github.com/daviroque/vubeatz-clock.git
-cd vubeatz-clock
-~~~
+The script at `scripts/install.sh` belongs to the initial Python/HTTP prototype. It installs that prototype as a user service; it does not configure the dedicated Wi-Fi access point, ALSA scheduled-clock backend, appliance boot flow or a complete Raspberry Pi image.
 
-## 2. Install
-~~~sh
-sudo bash scripts/install.sh
-~~~
+Do not treat it as a finished appliance installer.
 
-The script installs build dependencies, creates a virtual environment in /opt/vubeatz-clock and enables the systemd service.
+## Current development setup
 
-## 3. Open
-Run hostname -I and open http://<IP-DO-PI>:8080 from a device on the same trusted network.
+For development only, the original prototype can still be run using the instructions in the Git history and the 0.1 milestone documentation. Its timing and installation behavior have not been validated on the target Raspberry Pi.
 
-## Service commands
-~~~sh
-sudo systemctl status vubeatz-clock
-sudo journalctl -u vubeatz-clock -f
-sudo systemctl restart vubeatz-clock
-~~~
+## Planned appliance installation
 
-The service starts with the clock stopped. Port 8080 has no authentication in this milestone; keep it on a trusted LAN. A powered USB hub is recommended for multiple bus-powered devices.
+The intended end-user flow is:
+
+1. Flash a VUBEATZ CLOCK Raspberry Pi OS image to a microSD card.
+2. Power on the Raspberry Pi.
+3. Connect to the VUBEATZ local Wi-Fi network or use a directly attached touchscreen.
+4. Open the local control surface.
+5. Connect USB MIDI devices and start the clock.
+
+This flow is a product target, not an available installer yet. Image generation, first-boot configuration, Wi-Fi behavior and hardware recovery still need implementation and physical testing.
+
+## Target hardware
+
+Initial target: Raspberry Pi 3 with 64-bit Raspberry Pi OS and USB MIDI devices. A powered USB hub is recommended for multiple bus-powered devices.

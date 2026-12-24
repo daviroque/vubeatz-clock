@@ -1,29 +1,44 @@
 # VUBEATZ CLOCK
 
-Standalone USB MIDI master clock for Raspberry Pi.
-Milestone 0.1.0 — Global MIDI Clock.
+**Standalone MIDI master clock and device appliance for Raspberry Pi.**
 
-## Scope
-- One global tempo: 30–300 BPM.
-- Standard MIDI Clock: 24 PPQN.
-- Start, Stop and Panic.
+The project is being reworked from the original 0.1 Python prototype into a focused appliance, using selected technical foundations from [RaspiMIDIHub](https://github.com/wamdam/raspimidihub) while keeping the original project independent and unchanged.
+
+## Product direction
+
+- One global tempo, 30–300 BPM.
+- Standard MIDI Clock, 24 PPQN.
+- Start / Stop / Panic.
 - USB MIDI output discovery and reconnection.
-- Local touchscreen-friendly web interface.
-- Optional systemd service.
+- Local, touchscreen-friendly control surface.
+- Dedicated Wi-Fi access point for local control.
+- Automatic startup as a system service; clock remains stopped after boot.
+- Future, separate device-management module for compatible M-VAVE firmware workflows.
 
-No sequencer, Bluetooth, virtual mixer, channel routing or per-channel swing.
-MIDI Clock is channel-less. Per-channel swing would require routing and delaying note events through the Pi; it cannot be applied to clock pulses by MIDI channel.
+No sequencer, Bluetooth MIDI, routing matrix, channel processing or per-channel swing is part of the initial clock appliance.
 
-## Install
-See docs/INSTALL.md. The initial target is Raspberry Pi OS. Timing is not yet performance-validated; Python scheduling on Linux is best-effort, not hard real-time.
+## Current status
 
-## Run manually
-~~~sh
-python3 -m venv .venv
-. .venv/bin/activate
-pip install -r requirements.txt
-PYTHONPATH=src python -m vubeatz_clock
-~~~
-Open http://<raspberry-pi-ip>:8080.
+**Architecture migration in progress. Not yet an installable appliance.**
 
-Clock remains stopped after boot. Connect devices, choose tempo and press Start.
+The 0.1 prototype remains in the repository as a historical starting point. Its Python-thread clock loop, HTTP service and installer have not been validated on the target Raspberry Pi and are not the target architecture.
+
+The next implementation stage is to replace best-effort tick emission with ALSA queue scheduling, then build the minimal boot/network/UI appliance around it.
+
+See:
+- [Milestone 0.2 — appliance migration](docs/MILESTONE_0_2.md)
+- [Architecture and migration decisions](docs/ARCHITECTURE.md)
+- [Provenance and credits](docs/PROVENANCE_AND_CREDITS.md)
+- [Test plan](docs/TEST_PLAN.md)
+
+## Target hardware
+
+Initial target: Raspberry Pi 3, Raspberry Pi OS 64-bit, USB MIDI devices. A powered USB hub is recommended when connecting multiple bus-powered devices.
+
+## Development status and honesty
+
+No claim is made that timing precision, hot-plug behavior, Wi-Fi access point setup, firmware updates, or a bootable image have been validated on physical hardware. Those require explicit software and hardware test results.
+
+## License
+
+GPL-3.0-only. See [LICENSE](LICENSE) and [provenance/credits](docs/PROVENANCE_AND_CREDITS.md).

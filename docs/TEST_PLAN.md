@@ -1,21 +1,51 @@
-# Test plan — 0.1.0
+# Test plan — appliance migration
 
-## Software
-- [ ] Install dependencies in a clean virtual environment.
-- [ ] Load the interface.
-- [ ] Reject BPM below 30 and above 300.
-- [ ] Change BPM while running.
-- [ ] Verify Start, Stop and Panic MIDI messages.
-- [ ] Verify repeated Start/Stop does not create duplicate clock threads.
+Tests are grouped by stage. A checkbox is not considered complete until the result is recorded.
 
-## Raspberry Pi
+## Clock engine and ALSA backend
+
+- [ ] Verify 24 PPQN output.
+- [ ] Verify 30, 60, 120 and 300 BPM.
+- [ ] Measure tick interval distribution and jitter.
+- [ ] Change BPM while running and measure transition behavior.
+- [ ] Verify transport message order and semantics.
+- [ ] Verify repeated Start/Stop does not duplicate scheduled events.
+- [ ] Verify clean cancellation of queued events at shutdown.
+- [ ] Verify one failing MIDI output does not block other outputs.
+- [ ] Verify Panic behavior on all 16 MIDI channels.
+
+## USB lifecycle
+
+- [ ] Detect outputs present at service startup.
+- [ ] Connect an output after startup.
+- [ ] Disconnect an output while running.
+- [ ] Reconnect the same output.
+- [ ] Test two M-VAVE FM-1 devices simultaneously.
+- [ ] Repeat through the intended powered USB hub.
+
+## Web control
+
+- [ ] Set BPM from the interface.
+- [ ] Start, Stop and Panic.
+- [ ] Confirm browser reload/disconnect does not alter clock state.
+- [ ] Confirm invalid API requests are rejected.
+- [ ] Confirm error states are visible.
+
+## Appliance
+
+- [ ] Build the Debian package from a clean checkout.
 - [ ] Install on Raspberry Pi 3.
-- [ ] Confirm USB MIDI outputs are listed.
-- [ ] Confirm all connected devices receive clock.
-- [ ] Unplug and reconnect a device while running.
-- [ ] Reboot: service starts, clock remains stopped.
-- [ ] Test 60, 120 and 300 BPM for at least 10 minutes.
-- [ ] Measure interval stability with a MIDI monitor or external analyzer.
-- [ ] Repeat with both FM-1 units connected through the intended powered hub.
+- [ ] Verify service starts on boot with clock stopped.
+- [ ] Verify Wi-Fi access point and local UI.
+- [ ] Verify operation without internet after initial setup.
+- [ ] Verify service recovery after process failure.
+- [ ] Test power loss and filesystem behavior.
+- [ ] Build and flash the image from a clean host environment.
 
-Record Pi model, OS, Python version, hub/power supply, devices, BPM, measured jitter and reconnection behavior. Do not infer timing precision from the displayed BPM.
+## Test record
+
+Record Pi model, OS image/date, kernel, Python version, USB hub and power supply, connected devices, BPM, measured jitter, ALSA port names, and reconnect results. Do not infer timing precision from the BPM display or from a successful UI response.
+
+## Current result
+
+No tests in this plan are marked complete by this document. Physical Raspberry Pi and MIDI hardware validation remains pending.
